@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JumiaPhones — Buy Phones Online at Best Prices</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #fafafa; --card: #ffffff;
+    --border: #e0e0e0; --text: #212121; --muted: #757575;
+    --accent: #ff3d00; --accent-soft: #fff3e0; --accent-text: #e65100;
+    --success: #2e7d32; --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--surface); color: var(--text); line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+  /* Top bar */
+  .topbar { background: var(--accent); color: #fff; font-size: 13px; padding: 6px 0; }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+  /* Nav */
+  nav { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  nav .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { font-weight: 800; font-size: 22px; color: var(--accent); letter-spacing: -0.5px; }
+  .nav-center { display: flex; gap: 24px; align-items: center; flex: 1; max-width: 560px; }
+  .nav-center a { color: var(--text); font-weight: 500; font-size: 15px; }
+  .nav-center a:hover { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .cart-badge { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; position: relative; }
+  .cart-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  .cart-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .cart-btn svg { width: 20px; height: 20px; fill: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: all .15s; }
+  .btn:hover { filter: brightness(0.95); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+
+  /* Hero banner */
+  .hero { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-text) 100%); color: #fff; border-radius: 12px; padding: 32px 24px; margin: 16px 0; text-align: center; }
+  .hero h1 { font-size: 26px; margin: 0 0 8px; font-weight: 800; }
+  .hero p { font-size: 15px; margin: 0; opacity: 0.95; }
+
+  /* Category pills */
+  .categories { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 16px; scrollbar-width: none; }
+  .categories::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: #fff; font-size: 13px; color: var(--text); cursor: pointer; white-space: nowrap; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+
+  /* Section header */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 0 16px; }
+  .section-head h2 { font-size: 20px; font-weight: 700; margin: 0; }
+  .view-all { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .view-all:hover { text-decoration: underline; }
+
+  /* Product grid */
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, border-color .2s; }
+  .card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+  .card-img { position: relative; height: 210px; background: #f5f5f5; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .card:hover .card-img img { transform: scale(1.03); }
+  .badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 4px; }
+  .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+  .card-brand { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin: 0 0 4px; }
+  .card-name { font-size: 14px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-price { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+  .card-price del { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .card-rating { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .card-rating .stars { color: #fbc02d; font-size: 13px; }
+  .card-footer { margin-top: auto; border-top: 1px solid var(--border); padding: 10px 12px; display: flex; gap: 8px; }
+  .card-footer button { flex: 1; }
+  .card-footer .qty { width: 44px; padding: 8px; font-size: 13px; text-align: center; }
+
+  /* Toast */
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 100; }
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .nav-center { display: none; }
+    .products { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .card-img { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div>🚚 Free delivery on orders above KES 3,000</div>
+    <div class="nav-right">
+      <a href="/cart" class="btn btn-ghost" style="padding:6px 12px;font-size:13px;">Cart <span class="cart-badge" id="cart-count">0</span></a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="container bar">
+    <div class="logo" style="cursor:pointer;" onclick="location.href='/'">Jumia<span style="color:var(--text)">Phones</span></div>
+    <div class="nav-center">
+      <a href="#">Phones</a>
+      <a href="#">Tablets</a>
+      <a href="#">Accessories</a>
+      <a href="#">Deals</a>
+    </div>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="location.href='/cart'" title="View cart">
+        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm1 0c-1.1 0-1.99.9-1.99 2S15.9 20 17 20s2-.9 2-2-.9-2-2-2zM7 6h2v14H7zM13 6h8v14h-8z"/><path d="M1 9h2V7H1zM3 5h18v2H3z"/></svg>
+      </button>
+      <a href="#" class="btn btn-ghost" style="padding:6px 12px;font-size:13px;">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>Big savings on the phones you love 📱</h1>
+    <p>Shop the latest smartphones with Jumia Express delivery and pay on delivery.</p>
+  </div>
+</section>
+
+<div class="categories">
+  <div class="chip active" onclick="filterBrand('all')">All</div>
+  <div class="chip" onclick="filterBrand('Samsung')">Samsung</div>
+  <div class="chip" onclick="filterBrand('Apple')">Apple</div>
+  <div class="chip" onclick="filterBrand('Google')">Google</div>
+  <div class="chip" onclick="filterBrand('Xiaomi')">Xiaomi</div>
+  <div class="chip" onclick="filterBrand('OnePlus')">OnePlus</div>
+  <div class="chip" onclick="filterBrand('Tecno')">Tecno</div>
+  <div class="chip" onclick="filterBrand('Infinix')">Infinix</div>
+  <div class="chip" onclick="filterBrand('Nothing')">Nothing</div>
+</div>
+
+<div class="section-head">
+  <h2>Featured phones</h2>
+  <div class="view-all" onclick="location.href='/cart'">View cart &rarr;</div>
+</div>
+
+<div class="products" id="products"></div>
+
+<div id="toast">Added to cart 🛒</div>
+
+<script>
+  const productEl = document.getElementById('products');
+  const cartCountEl = document.getElementById('cart-count');
+  let products = [];
+
+  async function loadProducts() {
+    const res = await fetch('/api/products');
+    const data = await res.json();
+    products = data.products || [];
+    render(products);
+    updateCartCount();
+  }
+
+  function render(list) {
+    productEl.innerHTML = list.map((p) => `
+      <div class="card">
+        <div class="card-img">
+          <img src="${p.image}" alt="${p.name}" />
+          <span class="badge">${p.rating}&starf;</span>
+        </div>
+        <div class="card-body">
+          <p class="card-brand">${p.brand}</p>
+          <p class="card-name">${p.name}</p>
+          <p class="card-price">KES ${p.price.toLocaleString()}</p>
+          <div class="card-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>(${p.reviews})</span></div>
+        </div>
+        <div class="card-footer">
+          <input type="number" class="qty" id="qty-${p.id}" value="1" min="1" max="${p.stock}" />
+          <button class="btn btn-primary" onclick="addToCart(${p.id})">Add</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterBrand(brand) {
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.textContent === brand || (brand === 'all' && c.textContent === 'All'));
+    });
+    const filtered = brand === 'all' ? products : products.filter(p => p.brand === brand);
+    render(filtered);
+  }
+
+  async function addToCart(productId) {
+    const qtyInput = document.getElementById(`qty-${productId}`);
+    const qty = Math.max(1, Number(qtyInput.value) || 1);
+    try {
+      const res = await fetch('/api/cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId, qty }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        alert(err.error || 'Failed to add to cart');
+        return;
+      }
+      const data = await res.json();
+      // Update cart count cookie-based: fetch cart
+      updateCartCount();
+      showToast();
+    } catch (e) {
+      alert('Network error. Is the server running?');
+    }
+  }
+
+  async function updateCartCount() {
+    try {
+      const res = await fetch('/api/cart');
+      const data = await res.json();
+      const count = (data.cart && data.cart.items) ? data.cart.items.reduce((s, i) => s + i.qty, 0) : 0;
+      cartCountEl.textContent = count;
+    } catch (e) {}
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  loadProducts();
+</script>
+</body>
+</html>

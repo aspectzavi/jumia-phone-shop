@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Samsung Galaxy S24 Ultra",
+    "brand": "Samsung",
+    "price": 129999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80",
+    "description": "200MP camera, S Pen included, 6.8\" Dynamic AMOLED, 512GB storage, 12GB RAM.",
+    "stock": 7,
+    "rating": 4.8,
+    "reviews": 324
+  },
+  {
+    "id": 2,
+    "name": "iPhone 15 Pro Max",
+    "brand": "Apple",
+    "price": 154999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1678796739998-28770f4b6e6d?w=400&q=80",
+    "description": "Titanium design, A17 Pro chip, 6.7\" Super Retina XDR, 256GB storage, 8GB RAM.",
+    "stock": 6,
+    "rating": 4.9,
+    "reviews": 512
+  },
+  {
+    "id": 3,
+    "name": "Google Pixel 8 Pro",
+    "brand": "Google",
+    "price": 99999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1616634970749-46110c9d81e7?w=400&q=80",
+    "description": "Tensor G3, 6.7\" LTPO OLED, 50MP main camera, 128GB storage, 12GB RAM.",
+    "stock": 15,
+    "rating": 4.6,
+    "reviews": 189
+  },
+  {
+    "id": 4,
+    "name": "Xiaomi 13T Pro",
+    "brand": "Xiaomi",
+    "price": 64999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1675184363910-51676fdb4771?w=400&q=80",
+    "description": "Leica optics, Dimensity 9200+, 6.67\" AMOLED, 512GB storage, 12GB RAM.",
+    "stock": 20,
+    "rating": 4.5,
+    "reviews": 267
+  },
+  {
+    "id": 5,
+    "name": "OnePlus 11 5G",
+    "brand": "OnePlus",
+    "price": 74999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1676466917341-2e449883bd8b?w=400&q=80",
+    "description": "Snapdragon 8 Gen 2, 6.7\" LTPO AMOLED, 100W fast charging, 256GB storage, 16GB RAM.",
+    "stock": 11,
+    "rating": 4.7,
+    "reviews": 143
+  },
+  {
+    "id": 6,
+    "name": "Tecno Camon 30 Premier",
+    "brand": "Tecno",
+    "price": 44999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff37?w=400&q=80",
+    "description": "Helio G99, 6.7\" AMOLED, 64MP main camera, 256GB storage, 8GB RAM.",
+    "stock": 25,
+    "rating": 4.3,
+    "reviews": 445
+  },
+  {
+    "id": 7,
+    "name": "Infinix Zero 30 5G",
+    "brand": "Infinix",
+    "price": 39999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1556656792-174906411379?w=400&q=80",
+    "description": "Dimensity 8020, 6.78\" AMOLED, 108MP OIS camera, 256GB storage, 8GB RAM.",
+    "stock": 18,
+    "rating": 4.4,
+    "reviews": 312
+  },
+  {
+    "id": 8,
+    "name": "Nothing Phone (2)",
+    "brand": "Nothing",
+    "price": 59999,
+    "currency": "KES",
+    "image": "https://images.unsplash.com/photo-1664503719149-e3a434768462?w=400&q=80",
+    "description": "Snapdragon 8+ Gen 1, 6.7\" LTPO OLED, Glyph interface, 512GB storage, 12GB RAM.",
+    "stock": 6,
+    "rating": 4.6,
+    "reviews": 98
+  }
+]
